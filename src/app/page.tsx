@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Calculator, ChartNoAxesCombined, Check, Code2, Workflow } from "lucide-react";
+import { ArrowRight, Calculator, ChartNoAxesCombined, Check, Code2, FileCheck2, Workflow } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FadeIn } from "@/components/MotionPrimitives";
 import { HeroVisual } from "@/components/HeroVisual";
 
-const serviceIcons = [Calculator, ChartNoAxesCombined, ChartNoAxesCombined, Workflow, Code2];
+const serviceIcons: Record<string, LucideIcon> = {
+  "accounting-bookkeeping": Calculator,
+  "gst-taxation": FileCheck2,
+  "mis-reporting": ChartNoAxesCombined,
+  "finance-automation": Workflow,
+  "business-technology": Code2,
+};
+const problemServiceSlugs: Record<string, string> = {
+  "Delayed month-end clarity": "accounting-bookkeeping",
+  "Unclear outstanding payments": "accounting-bookkeeping",
+  "Repetitive finance administration": "finance-automation",
+};
 const isDemo = siteContent.mode === "demo";
 
 export const metadata: Metadata = {
@@ -55,6 +67,13 @@ export default function HomePage() {
           </FadeIn>
           <FadeIn delay={0.12} className="lg:col-span-5">
             <HeroVisual />
+            <Link
+              href="/mis-workspace"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover"
+            >
+              Explore the MIS Workspace demo
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </FadeIn>
         </div>
       </section>
@@ -77,28 +96,26 @@ export default function HomePage() {
             </p>
           </FadeIn>
 
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-brand-secondary/30 bg-brand-secondary/25 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
             {siteContent.services.map((service, index) => {
-              const Icon = serviceIcons[index] ?? Workflow;
+              const Icon = serviceIcons[service.slug] ?? Workflow;
               return (
-                <FadeIn key={service.slug} delay={index * 0.04} className="h-full">
-                  <article className="group flex h-full min-h-72 flex-col bg-white p-6 transition-colors duration-200 hover:bg-brand-background/70 sm:p-7">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-secondary/30 bg-brand-background text-brand-secondary transition-colors group-hover:border-brand-primary/30 group-hover:text-brand-primary">
+                <FadeIn key={service.slug} delay={index * 0.04} className="group grid gap-4 py-6 transition-colors hover:bg-brand-background/55 sm:grid-cols-[2.5rem_3rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-4">
+                    <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-secondary/30 bg-white text-brand-secondary transition-colors group-hover:border-brand-primary/30 group-hover:text-brand-primary">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <p className="mt-7 text-[10px] font-bold tracking-[0.14em] text-brand-secondary uppercase">
-                      {String(index + 1).padStart(2, "0")} / Service
-                    </p>
-                    <h3 className="mt-2 text-lg font-bold text-brand-text">{service.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-brand-secondary-text">{service.shortDescription}</p>
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-bold text-brand-text">{service.title}</h3>
+                      <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-secondary-text">{service.shortDescription}</p>
+                    </div>
                     <Link
                       href={service.href}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover sm:justify-self-end"
                     >
                       {isDemo ? "Explore demo page" : "Explore service"}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
-                  </article>
                 </FadeIn>
               );
             })}
@@ -119,19 +136,30 @@ export default function HomePage() {
               </p>
             </div>
             <div className="divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
-              {siteContent.problems.map((problem, index) => (
-                <article key={problem.title} className="group grid gap-4 py-6 sm:grid-cols-[3.5rem_1fr_1fr] sm:items-start">
-                  <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="font-bold text-brand-text">{problem.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-brand-secondary-text">{problem.detail}</p>
-                  </div>
-                  <p className="border-l border-brand-secondary/25 pl-5 text-sm leading-6 text-brand-primary">
-                    <span className="mb-1 block text-[10px] font-bold tracking-wider uppercase">Possible improvement</span>
-                    {problem.response}
-                  </p>
-                </article>
-              ))}
+              {siteContent.problems.map((problem, index) => {
+                const relatedService = siteContent.services.find((service) => service.slug === problemServiceSlugs[problem.title]);
+                return (
+                  <article key={problem.title} className="group grid gap-4 py-6 sm:grid-cols-[3.5rem_1fr_1fr] sm:items-start">
+                    <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="font-bold text-brand-text">{problem.title}</h3>
+                      <p className="mt-2 text-sm leading-6 text-brand-secondary-text">{problem.detail}</p>
+                    </div>
+                    <div className="border-l border-brand-secondary/25 pl-5">
+                      <p className="text-sm leading-6 text-brand-primary">
+                        <span className="mb-1 block text-[10px] font-bold tracking-wider uppercase">Possible improvement</span>
+                        {problem.response}
+                      </p>
+                      {relatedService && (
+                        <Link href={relatedService.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-bold text-brand-primary transition-colors hover:text-brand-hover">
+                          Related: {relatedService.navLabel}
+                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </FadeIn>
         </div>

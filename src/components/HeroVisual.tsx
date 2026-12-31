@@ -47,13 +47,18 @@ export function HeroVisual() {
             </div>
             <p className="text-[10px] font-semibold text-brand-secondary">Apr — Sep</p>
           </div>
-          <div className="mt-4 flex h-20 items-end gap-2" aria-label="Synthetic working capital chart">
+          <div
+            className="mt-4 flex h-20 items-end gap-2"
+            role="img"
+            aria-label="Synthetic working capital trend chart; illustrative data only"
+          >
             {[42, 58, 49, 68, 76, 62].map((height, index) => (
               <div key={index} className="group flex h-full flex-1 items-end">
                 <motion.div
-                  className="w-full rounded-t-md bg-brand-secondary/55 transition-all duration-500 group-hover:bg-brand-primary"
-                  initial={prefersReduced ? false : { height: "8%" }}
-                  whileInView={prefersReduced ? undefined : { height: `${height}%` }}
+                  className="dashboard-chart-bar origin-bottom w-full rounded-t-md bg-brand-secondary/55 transition-colors duration-500 group-hover:bg-brand-primary"
+                  style={{ height: `${height}%` }}
+                  initial={prefersReduced ? false : { scaleY: 0.12, opacity: 0.65 }}
+                  whileInView={prefersReduced ? undefined : { scaleY: 1, opacity: 1 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.55, delay: index * 0.06, ease: "easeOut" }}
                 />

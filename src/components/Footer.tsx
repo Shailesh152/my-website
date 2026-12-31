@@ -47,6 +47,7 @@ export function Footer() {
             <h2 className="text-sm font-semibold text-brand-footer-text">Company</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-brand-footer-link">
               <li><Link href="/about" className="transition-colors hover:text-brand-footer-text">About Us</Link></li>
+              <li><Link href="/mis-workspace" className="transition-colors hover:text-brand-footer-text">MIS Workspace demo</Link></li>
               <li><Link href="/contact" className="transition-colors hover:text-brand-footer-text">Contact Us</Link></li>
               <li><Link href="/privacy-policy" className="transition-colors hover:text-brand-footer-text">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="transition-colors hover:text-brand-footer-text">Terms &amp; Conditions</Link></li>

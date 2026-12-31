@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { siteContent } from "@/content/site";
 import { FadeIn } from "@/components/MotionPrimitives";
@@ -77,6 +79,32 @@ export default function AboutPage() {
               </div>
             </FadeIn>
           </div>
+        </div>
+      </section>
+      <section className="pb-16 sm:pb-20">
+        <div className="premium-container px-4 sm:px-6 lg:px-8">
+          <FadeIn className="relative overflow-hidden rounded-[1.75rem] border border-brand-secondary/30 bg-brand-footer px-6 py-10 text-brand-footer-text sm:px-10 sm:py-12">
+            <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
+              <div>
+                <p className="kicker text-brand-footer-link">{isDemo ? "Demo enquiry experience" : "Start a conversation"}</p>
+                <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+                  {isDemo ? "See how the enquiry form works" : "Discuss your business requirements"}
+                </h2>
+                {isDemo && (
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-brand-footer-text/80">
+                    The demo validates sample input but does not send or store submissions. Do not enter real personal or confidential information.
+                  </p>
+                )}
+              </div>
+              <Link
+                href="/contact"
+                className="button-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-header-cta px-5 py-3 text-sm font-bold text-brand-cta-text hover:bg-brand-hover"
+              >
+                {isDemo ? "Open contact demo" : "Contact us"}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </FadeIn>
         </div>
       </section>
     </>
