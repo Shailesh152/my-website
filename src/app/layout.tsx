@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { siteContent } from "@/content/site";
+import { getSiteUrl } from "@/lib/site-url";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,23 +19,45 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = getSiteUrl();
+const isDemo = siteContent.mode === "demo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
-    template: `%s | ${siteContent.brand.name}`,
+    default: `${siteContent.brand.name} — ${siteContent.brand.tagline}${isDemo ? " | DEMO" : ""}`,
+    template: `%s | ${siteContent.brand.name}${isDemo ? " · DEMO" : ""}`,
   },
-  description: siteContent.hero.subheadline,
+  description: isDemo
+    ? "DEMO ONLY — sample India-focused positioning for SHANIQ GROUP. Not production business information."
+    : siteContent.brand.tagline,
+  alternates: { canonical: "/" },
+  robots: isDemo
+    ? { index: false, follow: false, googleBot: { index: false, follow: false, noimageindex: true } }
+    : { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    siteName: siteContent.brand.name,
-    title: `${siteContent.brand.name} — ${siteContent.brand.tagline}`,
-    description: siteContent.hero.subheadline,
+    siteName: `${siteContent.brand.name}${isDemo ? " (DEMO)" : ""}`,
+    title: `${siteContent.brand.name} — ${siteContent.brand.tagline}${isDemo ? " | DEMO" : ""}`,
+    description: isDemo ? "DEMO ONLY — not for production or public business claims." : siteContent.brand.tagline,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SHANIQ GROUP India website demo" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteContent.brand.name}${isDemo ? " | DEMO" : ""}`,
+    description: isDemo ? "DEMO ONLY — not production business information." : siteContent.brand.tagline,
+    images: ["/opengraph-image"],
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteContent.brand.name,
+  url: siteUrl,
+  description: isDemo ? "DEMO ONLY — sample website content." : siteContent.brand.tagline,
 };
 
 export default function RootLayout({
@@ -42,31 +65,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: siteContent.brand.name,
-    description: siteContent.footer.description,
-    url: siteUrl,
-    areaServed: siteContent.brand.targetRegions,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: siteContent.brand.location,
-      addressCountry: "IN",
-    },
-  };
+  const safeJsonLd = JSON.stringify(organizationSchema).replace(/</g, "\\u003c");
 
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen bg-white text-slate-900 antialiased dark:bg-navy-950 dark:text-slate-100">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+      <body className="min-h-screen bg-brand-background text-brand-text antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
+        {isDemo && (
+          <div className="border-b border-brand-secondary/40 bg-brand-cta-text px-4 py-2 text-center text-xs font-bold tracking-wide text-brand-primary sm:text-sm">
+            DEMO ONLY · SAMPLE CONTENT · NOT FOR PRODUCTION OR REAL ENQUIRIES
+          </div>
+        )}
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">{children}</main>
             <Footer />
           </div>
         </ThemeProvider>

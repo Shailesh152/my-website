@@ -1,307 +1,236 @@
-import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Calculator,
-  Workflow,
-  Code2,
-  Compass,
-  Check,
-  MessageSquare,
-} from "lucide-react";
+import { ArrowRight, Calculator, ChartNoAxesCombined, Check, Code2, Workflow } from "lucide-react";
 import { siteContent } from "@/content/site";
-import { HeroVisual } from "@/components/HeroVisual";
-import { FadeIn } from "@/components/MotionPrimitives";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { FadeIn } from "@/components/MotionPrimitives";
+import { HeroVisual } from "@/components/HeroVisual";
 
-const serviceIcons: Record<string, React.ReactNode> = {
-  "outsourced-accounting": <Calculator className="h-5 w-5" />,
-  "process-automation": <Workflow className="h-5 w-5" />,
-  "web-app-development": <Code2 className="h-5 w-5" />,
-  consultancy: <Compass className="h-5 w-5" />,
+const serviceIcons = [Calculator, ChartNoAxesCombined, ChartNoAxesCombined, Workflow, Code2];
+const isDemo = siteContent.mode === "demo";
+
+export const metadata: Metadata = {
+  title: "Home",
+  description: isDemo
+    ? "DEMO: An India-focused concept for integrated accounting, taxation support, MIS and business technology solutions."
+    : siteContent.brand.tagline,
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
-  const whatsappUrl = `https://wa.me/${siteContent.brand.whatsappNumber}?text=${encodeURIComponent(
-    siteContent.brand.whatsappMessage
-  )}`;
-
   return (
     <>
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-subtle-grid dark:border-slate-800/80">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8">
-          <FadeIn className="lg:col-span-6">
-            <p className="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-xs dark:border-slate-700 dark:bg-navy-900 dark:text-slate-300">
-              {siteContent.hero.eyebrow}
+      <section className="surface-hero relative overflow-hidden border-b border-brand-secondary/20">
+        <div className="hero-ambient -right-32 top-16 hidden lg:block" />
+        <div className="premium-container grid items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <FadeIn className="relative lg:col-span-7 lg:pr-8">
+            <p className="inline-flex items-center gap-2 rounded-full border border-brand-secondary/35 bg-white px-3 py-1.5 text-[11px] font-bold tracking-[0.16em] text-brand-primary uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-secondary" />
+              {siteContent.brand.slogan}
             </p>
-            <h1 className="mt-5 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl lg:leading-[1.12] dark:text-white">
+            <h1 className="mt-6 max-w-xl text-[2.55rem] font-bold leading-[1.05] tracking-tight text-brand-text sm:text-5xl lg:text-[3.75rem]">
               {siteContent.hero.headline}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            <p className="mt-6 max-w-xl text-base leading-7 text-brand-secondary-text sm:text-lg">
               {siteContent.hero.subheadline}
             </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="mt-4 text-sm font-bold text-brand-primary">
+              {isDemo ? "India-focused demo website" : "India-focused business solutions"}
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={siteContent.brand.primaryCta.href}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-500 dark:bg-emerald-500 dark:text-navy-950 dark:hover:bg-emerald-400"
+                className="button-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-bold text-brand-cta-text shadow-[0_14px_34px_rgba(112,43,67,0.18)] hover:bg-brand-hover"
               >
                 {siteContent.brand.primaryCta.label}
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href={siteContent.brand.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-100 dark:hover:bg-navy-800"
+                className="button-premium inline-flex min-h-12 items-center justify-center rounded-xl border border-brand-secondary/45 bg-white px-6 py-3.5 text-sm font-bold text-brand-primary hover:border-brand-primary hover:bg-brand-background"
               >
                 {siteContent.brand.secondaryCta.label}
               </Link>
             </div>
-
-            <p className="mt-6 text-xs font-medium text-slate-500 dark:text-slate-400">
-              {siteContent.hero.audienceNote}
-            </p>
           </FadeIn>
-
-          <FadeIn delay={0.1} className="lg:col-span-6">
+          <FadeIn delay={0.12} className="lg:col-span-5">
             <HeroVisual />
           </FadeIn>
         </div>
       </section>
 
-      {/* 2. Services Overview */}
-      <section id="services" className="py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              {siteContent.servicesOverview.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">
-              {siteContent.servicesOverview.title}
-            </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              {siteContent.servicesOverview.subtitle}
+      <section id="services" className="scroll-mt-20 py-20 sm:py-24">
+        <div className="premium-container px-4 sm:px-6 lg:px-8">
+          <FadeIn className="grid gap-6 lg:grid-cols-[1fr_0.58fr] lg:items-end">
+            <div>
+              <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">
+                {isDemo ? "DEMO SERVICES" : "OUR SERVICES"}
+              </p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">
+                Connected finance and technology support
+              </h2>
+            </div>
+            <p className="max-w-xl text-base leading-7 text-brand-secondary-text">
+              {isDemo
+                ? "Sample categories for the India website. Confirm delivery scope and professional responsibilities before publication."
+                : "Integrated accounting, taxation support, reporting and technology services for business operations."}
             </p>
           </FadeIn>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {siteContent.servicesOverview.items.map((service, idx) => (
-              <FadeIn key={service.slug} delay={idx * 0.05}>
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md dark:border-slate-800 dark:bg-navy-900 dark:hover:border-emerald-500/40">
-                  <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-900/5 text-navy-900 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      {serviceIcons[service.slug]}
+          <div className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] border border-brand-secondary/30 bg-brand-secondary/25 md:grid-cols-2 lg:grid-cols-3">
+            {siteContent.services.map((service, index) => {
+              const Icon = serviceIcons[index] ?? Workflow;
+              return (
+                <FadeIn key={service.slug} delay={index * 0.04} className="h-full">
+                  <article className="group flex h-full min-h-72 flex-col bg-white p-6 transition-colors duration-200 hover:bg-brand-background/70 sm:p-7">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-secondary/30 bg-brand-background text-brand-secondary transition-colors group-hover:border-brand-primary/30 group-hover:text-brand-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 text-xl font-bold text-navy-900 dark:text-white">
-                      {service.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                      {service.shortDescription}
+                    <p className="mt-7 text-[10px] font-bold tracking-[0.14em] text-brand-secondary uppercase">
+                      {String(index + 1).padStart(2, "0")} / Service
                     </p>
-
-                    <ul className="mt-5 space-y-2">
-                      {service.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300"
-                        >
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {service.tools && (
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {service.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-navy-950 dark:text-slate-300"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
+                    <h3 className="mt-2 text-lg font-bold text-brand-text">{service.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-6 text-brand-secondary-text">{service.shortDescription}</p>
                     <Link
                       href={service.href}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover"
                     >
-                      View deliverables &amp; process
-                      <ArrowRight className="h-4 w-4" />
+                      {isDemo ? "Explore demo page" : "Explore service"}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
+                  </article>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. Problems We Solve */}
-      <section className="border-y border-slate-200/80 bg-slate-50/70 py-20 sm:py-24 dark:border-slate-800/80 dark:bg-navy-900/40">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              {siteContent.problemsWeSolve.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">
-              {siteContent.problemsWeSolve.title}
-            </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              {siteContent.problemsWeSolve.subtitle}
-            </p>
-          </FadeIn>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {siteContent.problemsWeSolve.items.map((item, idx) => (
-              <FadeIn key={item.problem} delay={idx * 0.05}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
-                  <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
-                    Challenge
-                  </p>
-                  <h3 className="mt-1.5 text-lg font-bold text-navy-900 dark:text-white">
-                    {item.problem}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    {item.impact}
-                  </p>
-                  <div className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-50/60 p-4 dark:bg-emerald-500/5">
-                    <p className="text-xs font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-400">
-                      How we fix it
-                    </p>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-                      {item.solution}
-                    </p>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. How We Work */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              {siteContent.howWeWork.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">
-              {siteContent.howWeWork.title}
-            </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              {siteContent.howWeWork.subtitle}
-            </p>
-          </FadeIn>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {siteContent.howWeWork.steps.map((step, idx) => (
-              <FadeIn key={step.step} delay={idx * 0.05}>
-                <div className="relative h-full rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-xs font-bold text-white dark:bg-emerald-500 dark:text-navy-950">
-                    {step.step}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-navy-900 dark:text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {step.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Why Choose Us */}
-      <section className="border-y border-slate-200/80 bg-slate-50/70 py-20 sm:py-24 dark:border-slate-800/80 dark:bg-navy-900/40">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              {siteContent.whyChooseUs.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">
-              {siteContent.whyChooseUs.title}
-            </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              {siteContent.whyChooseUs.subtitle}
-            </p>
-          </FadeIn>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {siteContent.whyChooseUs.items.map((item, idx) => (
-              <FadeIn key={item.title} delay={idx * 0.05}>
-                <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-navy-900">
-                  <h3 className="text-lg font-bold text-navy-900 dark:text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {item.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FAQ */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="text-center">
-            <p className="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              {siteContent.faq.eyebrow}
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl dark:text-white">
-              {siteContent.faq.title}
-            </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              {siteContent.faq.subtitle}
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.08} className="mt-10">
-            <FaqAccordion items={siteContent.faq.items} />
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 7. Final CTA */}
-      <section className="pb-20 sm:pb-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <div className="rounded-3xl bg-navy-900 px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16 dark:border dark:border-slate-800 dark:bg-navy-900">
-              <h2 className="mx-auto max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
-                {siteContent.finalCta.title}
+      <section className="border-y border-brand-secondary/20 bg-white py-20 sm:py-24">
+        <div className="premium-container px-4 sm:px-6 lg:px-8">
+          <FadeIn className="grid gap-5 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+            <div>
+              <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">BUSINESS PROBLEMS</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">
+                Where organized processes create clarity
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-base text-slate-300">
-                {siteContent.finalCta.subtitle}
+              <p className="mt-4 max-w-md text-sm leading-7 text-brand-secondary-text">
+                Illustrative operational scenarios and the process improvements they may require.
               </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link
-                  href={siteContent.brand.primaryCta.href}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-emerald-400 sm:w-auto"
-                >
-                  {siteContent.finalCta.primaryLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-navy-800 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-navy-700 sm:w-auto"
-                >
-                  <MessageSquare className="h-4 w-4 text-emerald-400" />
-                  {siteContent.finalCta.secondaryLabel}
-                </a>
-              </div>
             </div>
+            <div className="divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
+              {siteContent.problems.map((problem, index) => (
+                <article key={problem.title} className="group grid gap-4 py-6 sm:grid-cols-[3.5rem_1fr_1fr] sm:items-start">
+                  <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="font-bold text-brand-text">{problem.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-brand-secondary-text">{problem.detail}</p>
+                  </div>
+                  <p className="border-l border-brand-secondary/25 pl-5 text-sm leading-6 text-brand-primary">
+                    <span className="mb-1 block text-[10px] font-bold tracking-wider uppercase">Possible improvement</span>
+                    {problem.response}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-24">
+        <div className="premium-container grid gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+          <FadeIn>
+            <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">{isDemo ? "SAMPLE AUDIENCES" : "WHO WE SERVE"}</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">Built around business needs</h2>
+            <p className="mt-4 max-w-md leading-7 text-brand-secondary-text">
+              Potential customer segments for discussion—not confirmed client relationships.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.06} className="grid divide-y divide-brand-secondary/25 border-y border-brand-secondary/25 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            {siteContent.audiences.map((audience) => (
+              <div key={audience} className="group flex min-h-16 items-center gap-3 px-5 py-4 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-background/70 sm:border-b sm:border-brand-secondary/25">
+                <Check className="h-4 w-4 shrink-0 text-brand-secondary transition-colors group-hover:text-brand-primary" aria-hidden="true" />
+                {audience}
+              </div>
+            ))}
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="border-y border-brand-secondary/20 bg-brand-footer py-20 text-brand-footer-text sm:py-24">
+        <div className="premium-container px-4 sm:px-6 lg:px-8">
+          <FadeIn>
+            <p className="text-xs font-bold tracking-[0.18em] text-brand-footer-link uppercase">{isDemo ? "HOW WE WORK · DEMO" : "HOW WE WORK"}</p>
+            <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">A clear path from discovery to review</h2>
+          </FadeIn>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-brand-footer-link/25 bg-brand-footer-link/20 sm:grid-cols-2 lg:grid-cols-4">
+            {siteContent.process.map((step) => (
+              <li key={step.step} className="bg-brand-footer p-6">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-footer-link/50 text-xs font-bold text-brand-footer-link">
+                  {step.step}
+                </span>
+                <h3 className="mt-5 font-bold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-brand-footer-text/80">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {isDemo && (
+        <section className="py-20 sm:py-24">
+          <div className="premium-container px-4 sm:px-6 lg:px-8">
+            <FadeIn className="rounded-[1.75rem] border border-brand-secondary/35 bg-brand-cta-text/35 p-6 sm:p-8">
+              <p className="text-xs font-bold tracking-[0.16em] text-brand-primary uppercase">Fictional testimonials · Demo content</p>
+              <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-secondary-text">
+                These examples are fictional placeholders for layout testing, not client reviews or reported results.
+              </p>
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {siteContent.demoTestimonials.map((testimonial) => (
+                  <blockquote key={testimonial.role} className="premium-card rounded-2xl p-6">
+                    <p className="text-sm leading-7 text-brand-text">“{testimonial.quote}”</p>
+                    <footer className="mt-4 text-xs font-bold text-brand-primary">{testimonial.role} · fictional demo</footer>
+                  </blockquote>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
+      <section className="pb-20 sm:pb-24">
+        <div className="premium-container grid gap-10 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+          <FadeIn>
+            <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">{isDemo ? "DEMO FAQ" : "FAQ"}</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text">
+              {isDemo ? "Questions about this sample website" : "Frequently asked questions"}
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.05}>
+            <FaqAccordion items={siteContent.faq} />
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="pb-20 sm:pb-24">
+        <div className="premium-container px-4 sm:px-6 lg:px-8">
+          <FadeIn className="relative overflow-hidden rounded-[1.75rem] border border-brand-secondary/30 bg-white px-6 py-12 text-center shadow-[0_24px_70px_rgba(74,38,53,0.09)] sm:px-12">
+            <div className="absolute -left-20 bottom-[-7rem] h-56 w-56 rounded-full bg-brand-secondary/10 blur-2xl" />
+            <h2 className="relative text-3xl font-bold tracking-tight text-brand-text">
+              {isDemo ? "Explore the enquiry experience" : "Discuss your requirements"}
+            </h2>
+            <p className="relative mx-auto mt-4 max-w-xl leading-7 text-brand-secondary-text">
+              {isDemo
+                ? "The form validates sample input but does not send or store submissions."
+                : "Share a short description of your requirements and the team will follow up."}
+            </p>
+            <Link
+              href="/contact"
+              className="button-premium relative mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-bold text-brand-cta-text hover:bg-brand-hover"
+            >
+              {isDemo ? "Open contact form demo" : "Contact us"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </FadeIn>
         </div>
       </section>

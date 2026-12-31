@@ -4,39 +4,39 @@ import { siteContent } from "@/content/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-navy-950">
+    <footer className="surface-footer border-t border-brand-secondary/30 text-brand-footer-text">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-1">
+          <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-base font-bold text-navy-900 dark:text-white"
+              className="inline-flex items-center gap-2 text-base font-bold text-brand-footer-text focus-visible:outline-2 focus-visible:outline-brand-footer-link"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-navy-900 text-xs font-bold text-white dark:bg-emerald-500 dark:text-navy-950">
-                C
+              <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-secondary text-xs text-brand-footer">
+                S
               </span>
-              <span>{siteContent.brand.name}</span>
+              {siteContent.brand.name}
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-footer-text">
               {siteContent.footer.description}
             </p>
-            <p className="mt-3 text-xs font-medium text-slate-500 dark:text-slate-500">
-              {siteContent.brand.location} • Serving {siteContent.brand.targetRegions}
-            </p>
+            {siteContent.mode === "demo" && (
+              <p className="mt-3 text-xs font-semibold text-brand-footer-link">
+                DEMO ONLY — {siteContent.brand.serviceArea}
+              </p>
+            )}
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-200">
-              Services
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-              {siteContent.servicesOverview.items.map((service) => (
+            <h2 className="text-sm font-semibold text-brand-footer-text">Services</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-brand-footer-link">
+              {siteContent.services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={service.href}
-                    className="transition-colors hover:text-navy-900 dark:hover:text-white"
+                    className="transition-colors hover:text-brand-footer-text focus-visible:outline-2 focus-visible:outline-brand-footer-link"
                   >
-                    {service.title}
+                    {service.navLabel}
                   </Link>
                 </li>
               ))}
@@ -44,68 +44,58 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-200">
-              Company
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                <Link href="/solutions" className="transition-colors hover:text-navy-900 dark:hover:text-white">
-                  Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="transition-colors hover:text-navy-900 dark:hover:text-white">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="transition-colors hover:text-navy-900 dark:hover:text-white">
-                  Contact
-                </Link>
-              </li>
+            <h2 className="text-sm font-semibold text-brand-footer-text">Company</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-brand-footer-link">
+              <li><Link href="/about" className="transition-colors hover:text-brand-footer-text">About Us</Link></li>
+              <li><Link href="/contact" className="transition-colors hover:text-brand-footer-text">Contact Us</Link></li>
+              <li><Link href="/privacy-policy" className="transition-colors hover:text-brand-footer-text">Privacy Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="transition-colors hover:text-brand-footer-text">Terms &amp; Conditions</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-200">
-              Get in Touch
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <h2 className="text-sm font-semibold text-brand-footer-text">Contact details</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-brand-footer-link">
               <li>
-                <a
-                  href={`mailto:${siteContent.brand.email}`}
-                  className="transition-colors hover:text-navy-900 dark:hover:text-white"
-                >
-                  {siteContent.brand.email}
-                </a>
+                <span className="font-medium text-brand-footer-text">Email:</span>{" "}
+                {siteContent.mode === "production" ? (
+                  <a href={`mailto:${siteContent.brand.email}`} className="underline-offset-2 hover:underline">
+                    {siteContent.brand.email}
+                  </a>
+                ) : (
+                  <span>{siteContent.brand.email}</span>
+                )}
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="font-medium text-emerald-600 transition-colors hover:text-emerald-500 dark:text-emerald-400"
-                >
-                  {siteContent.brand.primaryCta.label} →
-                </Link>
+                {siteContent.mode === "production" && siteContent.brand.phoneNumber ? (
+                  <a href={`tel:${siteContent.brand.phoneNumber}`}>{siteContent.brand.phoneDisplay}</a>
+                ) : siteContent.brand.phoneDisplay}
               </li>
+              {siteContent.mode === "production" && siteContent.brand.whatsappNumber && (
+                <li>
+                  <a href={`https://wa.me/${siteContent.brand.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                </li>
+              )}
+              <li>{siteContent.brand.location}</li>
             </ul>
+            {siteContent.mode === "demo" && (
+              <p className="mt-3 text-xs leading-relaxed text-brand-footer-link">
+                Demo details are not real contact information and cannot be used to contact the business.
+              </p>
+            )}
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-10 flex flex-col gap-3 border-t border-brand-footer-link/25 pt-6 text-xs text-brand-footer-link sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteContent.brand.name}. All rights reserved.
+            © {new Date().getFullYear()} {siteContent.brand.name}.
+            {siteContent.mode === "demo" ? " DEMO SITE — not for production use." : " All rights reserved."}
           </p>
-          <div className="flex gap-5">
-            {siteContent.footer.legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-navy-900 dark:hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          <Link href="/contact" className="font-medium text-brand-footer-link transition-colors hover:text-brand-footer-text">
+            {siteContent.mode === "demo" ? "Enquiry form demo" : "Contact us"}
+          </Link>
         </div>
       </div>
     </footer>
