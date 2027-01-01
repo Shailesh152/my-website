@@ -10,24 +10,24 @@ interface PageHeroProps {
   title: string;
   description: string;
   breadcrumbs: BreadcrumbItem[];
+  tone?: "white" | "violet";
 }
 
-export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, breadcrumbs, tone = "white" }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-brand-secondary/25 bg-subtle-grid">
-      <div className="absolute right-[-8rem] top-[-10rem] h-80 w-80 rounded-full bg-brand-secondary/10 blur-3xl" />
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section className={`border-b border-brand-border ${tone === "violet" ? "bg-brand-tint-violet" : "bg-white"}`}>
+      <div className="section-shell py-10 sm:py-16">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm">
           <ol className="flex flex-wrap items-center gap-2 text-brand-secondary-text">
             {breadcrumbs.map((item, index) => (
               <li key={`${item.label}-${index}`} className="flex items-center gap-2">
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {item.href ? (
-                  <Link href={item.href} className="transition-colors underline-offset-4 hover:text-brand-primary hover:underline">
+                  <Link href={item.href} className="-my-2 inline-block py-2 transition-colors underline-offset-4 hover:text-brand-primary hover:underline">
                     {item.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="font-medium text-brand-primary">
+                  <span aria-current="page" className="font-medium text-brand-text">
                     {item.label}
                   </span>
                 )}
@@ -35,13 +35,13 @@ export function PageHero({ eyebrow, title, description, breadcrumbs }: PageHeroP
             ))}
           </ol>
         </nav>
-        <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">
+        <p className="kicker enter">
           {eyebrow}
         </p>
-        <h1 className="mt-3 max-w-4xl text-3xl font-bold tracking-tight text-brand-text sm:text-4xl lg:text-5xl">
+        <h1 style={{ "--i": 1 } as React.CSSProperties} className="heading-1 enter mt-4 max-w-4xl">
           {title}
         </h1>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-brand-secondary-text sm:text-lg">
+        <p style={{ "--i": 2 } as React.CSSProperties} className="lead enter mt-5 max-w-2xl">
           {description}
         </p>
       </div>

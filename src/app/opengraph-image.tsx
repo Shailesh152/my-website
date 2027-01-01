@@ -17,21 +17,21 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "#702B43",
+          background: "#315BE8",
           color: "white",
           fontFamily: "Arial, sans-serif",
         }}
       >
-        <div style={{ fontSize: 30, fontWeight: 700, color: "#F5E6C8" }}>
+        <div style={{ fontSize: 30, fontWeight: 700, color: "#FFFFFF" }}>
           {siteContent.brand.slogan}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 70, fontWeight: 700 }}>{siteContent.brand.name}</div>
-          <div style={{ fontSize: 32, color: "#F8F1ED" }}>
+          <div style={{ fontSize: 32, color: "#EDF1FE" }}>
             {siteContent.brand.message}
           </div>
         </div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: "#D4B68A" }}>
+        <div style={{ fontSize: 24, fontWeight: 700, color: "#FFFFFF" }}>
           {siteContent.mode === "demo" ? "DEMO ONLY · NOT FOR PRODUCTION" : "INDIA"}
         </div>
       </div>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { CtaPanel } from "@/components/CtaPanel";
 import { PageHero } from "@/components/PageHero";
 import { siteContent } from "@/content/site";
 import { FadeIn } from "@/components/MotionPrimitives";
@@ -32,24 +31,25 @@ export default function AboutPage() {
           ? "A sample introduction for the India website. Company history, team details and credentials are not confirmed."
           : "Learn about the business, its approach and confirmed service capabilities."}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        tone="violet"
       />
-      <section className="py-14 sm:py-20">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
+      <section className="section-y-sm">
+        <div className="section-shell">
           {isDemo && (
-            <div className="max-w-3xl rounded-xl border border-brand-secondary/40 bg-brand-cta-text/35 p-5 text-sm leading-relaxed text-brand-primary">
+            <div className="demo-note max-w-3xl p-4 sm:p-5 text-sm leading-relaxed">
               <strong>DEMO ONLY:</strong> The content below is placeholder positioning and must not be treated as verified company information.
             </div>
           )}
           <FadeIn className="mt-10 grid gap-8 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
             <aside>
-              <p className="kicker text-brand-primary">Our positioning</p>
-              <p className="mt-5 max-w-xs text-2xl font-bold leading-tight tracking-tight text-brand-text">
+              <p className="kicker">Our positioning</p>
+              <p className="heading-3 mt-3 max-w-xs font-heading">
                 Finance operations and technology, considered as one connected system.
               </p>
-              <div className="mt-7 h-px w-24 bg-gradient-to-r from-brand-primary to-brand-secondary" />
+              <div className="mt-6 h-1 w-12 rounded-full bg-brand-coral" />
             </aside>
-            <div className="border-l border-brand-secondary/25 pl-6 sm:pl-10">
-              <div className="space-y-6 text-base leading-8 text-brand-secondary-text sm:text-lg">
+            <div className="premium-card p-6 sm:p-10">
+              <div className="lead space-y-5">
               {siteContent.about.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="max-w-3xl">{paragraph}</p>
               ))}
@@ -57,23 +57,22 @@ export default function AboutPage() {
             </div>
           </FadeIn>
 
-          <div className="mt-20 border-t border-brand-secondary/30 pt-10">
+          <div className="mt-14 border-t border-brand-border pt-14 sm:mt-18 sm:pt-18">
             <FadeIn className="grid gap-8 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
               <div>
-                <p className="kicker text-brand-primary">{isDemo ? "Sample principles" : "Our approach"}</p>
-                <h2 className="mt-4 max-w-sm text-3xl font-bold tracking-tight text-brand-text">
+                <p className="kicker">{isDemo ? "Sample principles" : "Our approach"}</p>
+                <h2 className="heading-2 mt-3 max-w-sm">
                   A considered way of working
                 </h2>
               </div>
-              <div className="divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
+              <div className="grid gap-4">
                 {siteContent.about.principles.map((principle, index) => (
-                  <article
-                    key={principle.title}
-                    className="group grid gap-4 py-7 sm:grid-cols-[4.25rem_0.65fr_1fr]"
-                  >
-                    <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
-                    <h3 className="text-base font-bold text-brand-primary">{principle.title}</h3>
-                    <p className="text-sm leading-7 text-brand-secondary-text">{principle.description}</p>
+                  <article key={principle.title} className="premium-card flex gap-5 p-6">
+                    <span className="number-chip">{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="font-bold text-brand-text">{principle.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-brand-secondary-text">{principle.description}</p>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -81,32 +80,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="pb-16 sm:pb-20">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
-          <FadeIn className="relative overflow-hidden rounded-[1.75rem] border border-brand-secondary/30 bg-brand-footer px-6 py-10 text-brand-footer-text sm:px-10 sm:py-12">
-            <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto]">
-              <div>
-                <p className="kicker text-brand-footer-link">{isDemo ? "Demo enquiry experience" : "Start a conversation"}</p>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                  {isDemo ? "See how the enquiry form works" : "Discuss your business requirements"}
-                </h2>
-                {isDemo && (
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-brand-footer-text/80">
-                    The demo validates sample input but does not send or store submissions. Do not enter real personal or confidential information.
-                  </p>
-                )}
-              </div>
-              <Link
-                href="/contact"
-                className="button-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-header-cta px-5 py-3 text-sm font-bold text-brand-cta-text hover:bg-brand-hover"
-              >
-                {isDemo ? "Open contact demo" : "Contact us"}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <CtaPanel
+        kicker={isDemo ? "Demo enquiry experience" : "Start a conversation"}
+        title={isDemo ? "See how the enquiry form works" : "Discuss your business requirements"}
+        description={isDemo
+          ? "The demo validates sample input but does not send or store submissions. Do not enter real personal or confidential information."
+          : undefined}
+        label={isDemo ? "Open contact demo" : "Contact us"}
+      />
     </>
   );
 }

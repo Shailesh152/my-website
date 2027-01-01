@@ -70,9 +70,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-brand-background text-brand-text antialiased">
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
+        </noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
         {isDemo && (
-          <div className="border-b border-brand-secondary/40 bg-brand-cta-text px-4 py-2 text-center text-xs font-bold tracking-wide text-brand-primary sm:text-sm">
+          <div className="bg-brand-text px-4 py-2 text-center text-xs font-medium text-white">
             DEMO ONLY · SAMPLE CONTENT · NOT FOR PRODUCTION OR REAL ENQUIRIES
           </div>
         )}

@@ -1,24 +1,46 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Calculator, ChartNoAxesCombined, Check, Code2, FileCheck2, Workflow } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, Globe, MonitorCog } from "lucide-react";
 import { siteContent } from "@/content/site";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { FadeIn } from "@/components/MotionPrimitives";
+import { CtaPanel } from "@/components/CtaPanel";
+import { FadeIn, Stagger, StaggerItem } from "@/components/MotionPrimitives";
 import { HeroVisual } from "@/components/HeroVisual";
+import { KpiRow, TrendPanel, WorkspaceTitle } from "@/components/WorkspacePanels";
+import { serviceIcons } from "@/lib/service-icons";
 
-const serviceIcons: Record<string, LucideIcon> = {
-  "accounting-bookkeeping": Calculator,
-  "gst-taxation": FileCheck2,
-  "mis-reporting": ChartNoAxesCombined,
-  "finance-automation": Workflow,
-  "business-technology": Code2,
-};
+/** The four services featured as cards, in order. */
+const featuredServices = [
+  { slug: "accounting-bookkeeping", title: "Accounting & Bookkeeping" },
+  { slug: "mis-reporting", title: "MIS Reporting" },
+  { slug: "gst-taxation", title: "GST & Taxation" },
+  { slug: "finance-automation", title: "Finance Automation" },
+];
+const benefits = [
+  {
+    icon: BadgeCheck,
+    title: "Trusted Expertise",
+    description: "Agreed scope, documented records and clear review points, with regulated work left to authorized professionals.",
+  },
+  {
+    icon: MonitorCog,
+    title: "Modern Technology",
+    description: "Dashboards, spreadsheets and workflows shaped around a defined business process.",
+  },
+  {
+    icon: Globe,
+    title: "Global Support",
+    description: "Designed for online collaboration. The countries and time zones served are still to be confirmed.",
+  },
+];
 const problemServiceSlugs: Record<string, string> = {
   "Delayed month-end clarity": "accounting-bookkeeping",
   "Unclear outstanding payments": "accounting-bookkeeping",
   "Repetitive finance administration": "finance-automation",
 };
+/** One line per sentence; the first is emphasized. */
+const headlineLines = siteContent.hero.headline.split(/(?<=\.)\s+/);
+const enterOrder = (i: number) => ({ "--i": i }) as React.CSSProperties;
 const isDemo = siteContent.mode === "demo";
 
 export const metadata: Metadata = {
@@ -32,60 +54,50 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <section className="surface-hero relative overflow-hidden border-b border-brand-secondary/20">
-        <div className="hero-ambient -right-32 top-16 hidden lg:block" />
-        <div className="premium-container grid items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
-          <FadeIn className="relative lg:col-span-7 lg:pr-8">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-secondary/35 bg-white px-3 py-1.5 text-[11px] font-bold tracking-[0.16em] text-brand-primary uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-brand-secondary" />
-              {siteContent.brand.slogan}
-            </p>
-            <h1 className="mt-6 max-w-xl text-[2.55rem] font-bold leading-[1.05] tracking-tight text-brand-text sm:text-5xl lg:text-[3.75rem]">
-              {siteContent.hero.headline}
+      <section className="surface-hero relative overflow-hidden border-b border-brand-border">
+        <div className="ambient" aria-hidden="true" />
+        <div className="section-shell relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <p className="kicker enter">{siteContent.brand.slogan}</p>
+            <h1 className="enter mt-4 text-[2.125rem] font-extrabold leading-[1.15] tracking-tight text-brand-text sm:text-5xl sm:leading-[1.1] lg:text-[3.35rem]" style={enterOrder(1)}>
+              {headlineLines.map((line, index) => (
+                <span key={line} className={`block ${index === 0 ? "text-brand-primary" : ""}`}>{line}{" "}</span>
+              ))}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-brand-secondary-text sm:text-lg">
+            <p className="lead enter mt-6 max-w-xl" style={enterOrder(2)}>
               {siteContent.hero.subheadline}
             </p>
-            <p className="mt-4 text-sm font-bold text-brand-primary">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="enter flex" style={enterOrder(3)}>
+                <Link href={siteContent.brand.primaryCta.href} className="btn btn-lg btn-primary flex-1">
+                  {siteContent.brand.primaryCta.label}
+                  <ArrowRight className="arrow" aria-hidden="true" />
+                </Link>
+              </div>
+              <div className="enter flex" style={enterOrder(4)}>
+                <Link href={siteContent.brand.secondaryCta.href} className="btn btn-lg btn-secondary flex-1">
+                  {siteContent.brand.secondaryCta.label}
+                </Link>
+              </div>
+            </div>
+            <p className="enter mt-6 text-sm font-semibold text-brand-text" style={enterOrder(5)}>
               {isDemo ? "India-focused demo website" : "India-focused business solutions"}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={siteContent.brand.primaryCta.href}
-                className="button-premium inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-bold text-brand-cta-text shadow-[0_14px_34px_rgba(112,43,67,0.18)] hover:bg-brand-hover"
-              >
-                {siteContent.brand.primaryCta.label}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href={siteContent.brand.secondaryCta.href}
-                className="button-premium inline-flex min-h-12 items-center justify-center rounded-xl border border-brand-secondary/45 bg-white px-6 py-3.5 text-sm font-bold text-brand-primary hover:border-brand-primary hover:bg-brand-background"
-              >
-                {siteContent.brand.secondaryCta.label}
-              </Link>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.12} className="lg:col-span-5">
+          </div>
+          <div className="enter min-w-0" style={enterOrder(3)}>
             <HeroVisual />
-            <Link
-              href="/mis-workspace"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover"
-            >
-              Explore the MIS Workspace demo
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-20 py-20 sm:py-24">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
+      <section id="services" className="scroll-mt-16 bg-white section-y">
+        <div className="section-shell">
           <FadeIn className="grid gap-6 lg:grid-cols-[1fr_0.58fr] lg:items-end">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">
+              <p className="kicker">
                 {isDemo ? "DEMO SERVICES" : "OUR SERVICES"}
               </p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">
+              <h2 className="mt-3 max-w-2xl heading-2">
                 Connected finance and technology support
               </h2>
             </div>
@@ -96,64 +108,111 @@ export default function HomePage() {
             </p>
           </FadeIn>
 
-          <div className="mt-12 divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
-            {siteContent.services.map((service, index) => {
-              const Icon = serviceIcons[service.slug] ?? Workflow;
+          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredServices.map(({ slug, title }) => {
+              const service = siteContent.services.find((item) => item.slug === slug);
+              const Icon = serviceIcons[slug];
+              if (!service) return null;
               return (
-                <FadeIn key={service.slug} delay={index * 0.04} className="group grid gap-4 py-6 transition-colors hover:bg-brand-background/55 sm:grid-cols-[2.5rem_3rem_minmax(0,1fr)_auto] sm:items-center sm:gap-5 sm:px-4">
-                    <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-secondary/30 bg-white text-brand-secondary transition-colors group-hover:border-brand-primary/30 group-hover:text-brand-primary">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-bold text-brand-text">{service.title}</h3>
-                      <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-secondary-text">{service.shortDescription}</p>
-                    </div>
-                    <Link
-                      href={service.href}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-hover sm:justify-self-end"
-                    >
+                <StaggerItem key={slug} className="row-span-4 grid grid-rows-subgrid gap-y-0">
+                  <article className="premium-card premium-card-hover row-span-4 grid grid-rows-subgrid gap-y-0 p-6">
+                    <span className="icon-tile"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                    <h3 className="mt-6 font-bold tracking-tight text-brand-text">{title}</h3>
+                    <p className="mb-4 mt-2 text-sm leading-6 text-brand-secondary-text">{service.shortDescription}</p>
+                    <Link href={service.href} className="text-link self-end justify-self-start" aria-label={`${isDemo ? "Explore demo page" : "Explore service"}: ${title}`}>
                       {isDemo ? "Explore demo page" : "Explore service"}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      <ArrowRight className="arrow" aria-hidden="true" />
                     </Link>
-                </FadeIn>
+                  </article>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
+          <p className="mt-6 flex flex-wrap items-center gap-x-2 text-sm text-brand-secondary-text">
+            Need a dashboard, internal tool or workflow app?
+            <Link href="/services/business-technology" className="text-link">
+              Business Technology Solutions
+              <ArrowRight className="arrow" aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </section>
 
-      <section className="border-y border-brand-secondary/20 bg-white py-20 sm:py-24">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
-          <FadeIn className="grid gap-5 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+      <section className="bg-brand-tint-violet section-y">
+        <div className="section-shell">
+          <FadeIn className="mx-auto max-w-2xl text-center">
+            <p className="kicker">MIS Workspace</p>
+            <h2 className="mt-3 heading-2">
+              See your numbers in one clear view
+            </h2>
+            <p className="mt-4 text-balance leading-7 text-brand-secondary-text">
+              A sample management reporting workspace, from monthly figures to close status. All data shown is synthetic.
+            </p>
+            <Link href="/mis-workspace" className="btn btn-lg btn-primary mt-7">
+              Explore MIS Demo
+              <ArrowRight className="arrow" aria-hidden="true" />
+            </Link>
+          </FadeIn>
+          <FadeIn delay={0.08} className="mt-12 sm:mt-14">
+            <div className="premium-card mx-auto max-w-5xl overflow-hidden shadow-raised">
+              <div className="px-4 py-5 sm:px-8"><WorkspaceTitle /></div>
+              <div className="grid gap-3 border-t border-brand-border bg-brand-background p-4 sm:gap-5 sm:p-8">
+                <KpiRow />
+                <TrendPanel />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      <section className="bg-white section-y">
+        <div className="section-shell">
+          <FadeIn>
+            <p className="kicker">{isDemo ? "WHY SHANIQ · DEMO" : "WHY SHANIQ"}</p>
+            <h2 className="mt-3 heading-2">Finance and technology, working together</h2>
+          </FadeIn>
+          <Stagger className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+            {benefits.map(({ icon: Icon, title, description }) => (
+              <StaggerItem key={title}>
+                <Icon className="h-7 w-7 text-brand-primary" strokeWidth={1.75} aria-hidden="true" />
+                <h3 className="mt-5 text-lg font-bold text-brand-text">{title}</h3>
+                <p className="mt-2 leading-7 text-brand-secondary-text">{description}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="border-t border-brand-border section-y">
+        <div className="section-shell">
+          <FadeIn className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
             <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">BUSINESS PROBLEMS</p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">
+              <p className="kicker">BUSINESS PROBLEMS</p>
+              <h2 className="mt-3 heading-2">
                 Where organized processes create clarity
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-7 text-brand-secondary-text">
+              <p className="mt-4 max-w-md leading-7 text-brand-secondary-text">
                 Illustrative operational scenarios and the process improvements they may require.
               </p>
             </div>
-            <div className="divide-y divide-brand-secondary/25 border-y border-brand-secondary/25">
-              {siteContent.problems.map((problem, index) => {
+            <div className="grid gap-4">
+              {siteContent.problems.map((problem) => {
                 const relatedService = siteContent.services.find((service) => service.slug === problemServiceSlugs[problem.title]);
                 return (
-                  <article key={problem.title} className="group grid gap-4 py-6 sm:grid-cols-[3.5rem_1fr_1fr] sm:items-start">
-                    <span className="text-xs font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
+                  <article key={problem.title} className="grid gap-5 rounded-[1.25rem] border border-brand-border bg-white p-5 sm:grid-cols-2 sm:p-6">
                     <div>
                       <h3 className="font-bold text-brand-text">{problem.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-brand-secondary-text">{problem.detail}</p>
                     </div>
-                    <div className="border-l border-brand-secondary/25 pl-5">
-                      <p className="text-sm leading-6 text-brand-primary">
-                        <span className="mb-1 block text-[10px] font-bold tracking-wider uppercase">Possible improvement</span>
+                    <div className="sm:border-l sm:border-brand-border sm:pl-5">
+                      <p className="text-sm leading-6 text-brand-text">
+                        <span className="mb-1 block font-bold">Possible improvement</span>
                         {problem.response}
                       </p>
                       {relatedService && (
-                        <Link href={relatedService.href} className="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-bold text-brand-primary transition-colors hover:text-brand-hover">
+                        <Link href={relatedService.href} className="text-link mt-1">
                           Related: {relatedService.navLabel}
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ArrowRight className="arrow" aria-hidden="true" />
                         </Link>
                       )}
                     </div>
@@ -165,19 +224,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
-        <div className="premium-container grid gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
+      <section className="section-y pt-0!">
+        <div className="section-shell grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <FadeIn>
-            <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">{isDemo ? "SAMPLE AUDIENCES" : "WHO WE SERVE"}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text sm:text-4xl">Built around business needs</h2>
+            <p className="kicker">{isDemo ? "SAMPLE AUDIENCES" : "WHO WE SERVE"}</p>
+            <h2 className="mt-3 heading-2">Built around business needs</h2>
             <p className="mt-4 max-w-md leading-7 text-brand-secondary-text">
               Potential customer segments for discussion—not confirmed client relationships.
             </p>
           </FadeIn>
-          <FadeIn delay={0.06} className="grid divide-y divide-brand-secondary/25 border-y border-brand-secondary/25 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <FadeIn delay={0.06} className="grid content-start gap-3 sm:grid-cols-2">
             {siteContent.audiences.map((audience) => (
-              <div key={audience} className="group flex min-h-16 items-center gap-3 px-5 py-4 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-background/70 sm:border-b sm:border-brand-secondary/25">
-                <Check className="h-4 w-4 shrink-0 text-brand-secondary transition-colors group-hover:text-brand-primary" aria-hidden="true" />
+              <div key={audience} className="flex min-h-16 items-center gap-3 rounded-2xl border border-brand-border bg-white px-5 py-4 text-sm font-semibold text-brand-text">
+                <Check className="h-4 w-4 shrink-0 text-brand-primary" aria-hidden="true" />
                 {audience}
               </div>
             ))}
@@ -185,39 +244,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-brand-secondary/20 bg-brand-footer py-20 text-brand-footer-text sm:py-24">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
+      <section className="border-y border-brand-border bg-white section-y">
+        <div className="section-shell">
           <FadeIn>
-            <p className="text-xs font-bold tracking-[0.18em] text-brand-footer-link uppercase">{isDemo ? "HOW WE WORK · DEMO" : "HOW WE WORK"}</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">A clear path from discovery to review</h2>
+            <p className="kicker">{isDemo ? "HOW WE WORK · DEMO" : "HOW WE WORK"}</p>
+            <h2 className="mt-3 max-w-2xl heading-2">A clear path from discovery to review</h2>
           </FadeIn>
-          <ol className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-brand-footer-link/25 bg-brand-footer-link/20 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger as="ol" className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {siteContent.process.map((step) => (
-              <li key={step.step} className="bg-brand-footer p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-footer-link/50 text-xs font-bold text-brand-footer-link">
-                  {step.step}
-                </span>
-                <h3 className="mt-5 font-bold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-brand-footer-text/80">{step.description}</p>
-              </li>
+              <StaggerItem as="li" key={step.step} className="border-t-2 border-brand-primary pt-5">
+                <span className="text-sm font-bold tabular-nums text-brand-primary">{step.step}</span>
+                <h3 className="mt-2 text-lg font-bold text-brand-text">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-brand-secondary-text">{step.description}</p>
+              </StaggerItem>
             ))}
-          </ol>
+          </Stagger>
         </div>
       </section>
 
       {isDemo && (
-        <section className="py-20 sm:py-24">
-          <div className="premium-container px-4 sm:px-6 lg:px-8">
-            <FadeIn className="rounded-[1.75rem] border border-brand-secondary/35 bg-brand-cta-text/35 p-6 sm:p-8">
-              <p className="text-xs font-bold tracking-[0.16em] text-brand-primary uppercase">Fictional testimonials · Demo content</p>
+        <section className="section-y">
+          <div className="section-shell">
+            <FadeIn>
+              <p className="kicker">Fictional testimonials · Demo content</p>
               <p className="mt-2 max-w-3xl text-sm leading-6 text-brand-secondary-text">
                 These examples are fictional placeholders for layout testing, not client reviews or reported results.
               </p>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {siteContent.demoTestimonials.map((testimonial) => (
-                  <blockquote key={testimonial.role} className="premium-card rounded-2xl p-6">
-                    <p className="text-sm leading-7 text-brand-text">“{testimonial.quote}”</p>
-                    <footer className="mt-4 text-xs font-bold text-brand-primary">{testimonial.role} · fictional demo</footer>
+                  <blockquote key={testimonial.role} className="premium-card p-6">
+                    <p className="leading-7 text-brand-text">“{testimonial.quote}”</p>
+                    <footer className="mt-4 text-xs font-bold text-brand-secondary-text">{testimonial.role} · fictional demo</footer>
                   </blockquote>
                 ))}
               </div>
@@ -226,11 +283,11 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="pb-20 sm:pb-24">
-        <div className="premium-container grid gap-10 px-4 sm:px-6 lg:grid-cols-[0.72fr_1.28fr] lg:px-8">
+      <section className="section-y pt-0!">
+        <div className="section-shell grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <FadeIn>
-            <p className="text-xs font-bold tracking-[0.18em] text-brand-primary uppercase">{isDemo ? "DEMO FAQ" : "FAQ"}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-text">
+            <p className="kicker">{isDemo ? "DEMO FAQ" : "FAQ"}</p>
+            <h2 className="mt-3 heading-2">
               {isDemo ? "Questions about this sample website" : "Frequently asked questions"}
             </h2>
           </FadeIn>
@@ -240,28 +297,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="pb-20 sm:pb-24">
-        <div className="premium-container px-4 sm:px-6 lg:px-8">
-          <FadeIn className="relative overflow-hidden rounded-[1.75rem] border border-brand-secondary/30 bg-white px-6 py-12 text-center shadow-[0_24px_70px_rgba(74,38,53,0.09)] sm:px-12">
-            <div className="absolute -left-20 bottom-[-7rem] h-56 w-56 rounded-full bg-brand-secondary/10 blur-2xl" />
-            <h2 className="relative text-3xl font-bold tracking-tight text-brand-text">
-              {isDemo ? "Explore the enquiry experience" : "Discuss your requirements"}
-            </h2>
-            <p className="relative mx-auto mt-4 max-w-xl leading-7 text-brand-secondary-text">
-              {isDemo
-                ? "The form validates sample input but does not send or store submissions."
-                : "Share a short description of your requirements and the team will follow up."}
-            </p>
-            <Link
-              href="/contact"
-              className="button-premium relative mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-sm font-bold text-brand-cta-text hover:bg-brand-hover"
-            >
-              {isDemo ? "Open contact form demo" : "Contact us"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </FadeIn>
-        </div>
-      </section>
+      <CtaPanel
+        title={isDemo ? "Explore the enquiry experience" : "Discuss your requirements"}
+        description={isDemo
+          ? "The form validates sample input but does not send or store submissions."
+          : "Share a short description of your requirements and the team will follow up."}
+        label="Contact Us"
+      />
     </>
   );
 }

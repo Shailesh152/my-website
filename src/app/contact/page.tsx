@@ -29,11 +29,11 @@ export default function ContactPage() {
         description={siteContent.contact.description}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
-      <section className="py-12 sm:py-16">
-        <div className="premium-container grid gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:px-8">
-          <div className="premium-card surface-editorial rounded-[1.25rem] p-5 sm:p-8">
-            <h2 className="text-xl font-bold text-brand-text">{isDemo ? "Enquiry form demo" : "Send an enquiry"}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-brand-secondary-text">
+      <section className="section-y-sm">
+        <div className="section-shell grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10">
+          <div className="premium-card p-5 sm:p-8">
+            <h2 className="heading-3">{isDemo ? "Enquiry form demo" : "Send an enquiry"}</h2>
+            <p className="mt-2 max-w-prose text-sm leading-6 text-brand-secondary-text">
               {isDemo
                 ? "Required fields are validated in your browser and again on the server. In demo mode, no form data is emailed, saved, or forwarded."
                 : "Share a brief description of your requirements. Please do not submit sensitive financial documents or account details."}
@@ -42,21 +42,21 @@ export default function ContactPage() {
               <ContactForm />
             </div>
           </div>
-          <aside className="h-fit rounded-[1.25rem] border border-brand-secondary/35 bg-brand-footer p-6 text-brand-footer-text lg:sticky lg:top-24">
-            <h2 className="font-bold text-brand-footer-text">
+          <aside className="bg-brand-tint-violet h-fit rounded-[1.25rem] p-6 text-brand-text lg:sticky lg:top-24">
+            <h2 className="text-lg font-bold text-brand-text">
               {isDemo ? "Demo contact details" : "Contact details"}
             </h2>
-            <p className="mt-3 break-words text-sm text-brand-footer-text">
+            <p className="mt-3 break-words text-sm leading-6 text-brand-text">
               {isDemo ? siteContent.contact.emailNote : (
                 <a href={`mailto:${siteContent.brand.email}`} className="underline">{siteContent.brand.email}</a>
               )}
             </p>
-            <p className="mt-3 text-sm text-brand-footer-link">
+            <p className="mt-3 text-sm leading-6 text-brand-text">
               {isDemo || !siteContent.brand.phoneNumber
                 ? siteContent.brand.phoneDisplay
                 : <a href={`tel:${siteContent.brand.phoneNumber}`} className="underline">{siteContent.brand.phoneDisplay}</a>}
             </p>
-            <p className="mt-3 text-sm text-brand-footer-link">{siteContent.brand.location}</p>
+            <p className="mt-3 text-sm leading-6 text-brand-text">{siteContent.brand.location}</p>
             {!isDemo && siteContent.brand.whatsappNumber && (
               <p className="mt-3 text-sm">
                 <a
@@ -70,7 +70,7 @@ export default function ContactPage() {
               </p>
             )}
             {isDemo && (
-              <p className="mt-4 text-xs leading-relaxed text-brand-footer-link">
+              <p className="mt-4 text-xs leading-relaxed text-brand-text">
                 No email, phone or WhatsApp link is active. Do not use these details to contact anyone.
               </p>
             )}

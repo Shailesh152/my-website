@@ -100,7 +100,7 @@ export function ContactForm() {
   return (
     <div>
       {siteContent.mode === "demo" && (
-        <div className="mb-6 rounded-xl border border-brand-secondary/40 bg-brand-cta-text/35 p-4 text-sm leading-relaxed text-brand-primary">
+        <div className="demo-note mb-6 p-4 text-sm leading-relaxed">
           <strong>DEMO ONLY:</strong> Do not enter real personal, financial, or confidential information. Submissions are validated but are not sent or stored.
         </div>
       )}
@@ -119,7 +119,7 @@ export function ContactForm() {
               onChange={(event) => updateField("name", event.target.value)}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "name-error" : undefined}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 text-brand-text transition-colors focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="field"
             />
             {fieldError("name")}
           </div>
@@ -134,7 +134,7 @@ export function ContactForm() {
               onChange={(event) => updateField("company", event.target.value)}
               aria-invalid={Boolean(errors.company)}
               aria-describedby={errors.company ? "company-error" : undefined}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 text-brand-text transition-colors focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="field"
             />
             {fieldError("company")}
           </div>
@@ -152,7 +152,7 @@ export function ContactForm() {
               onChange={(event) => updateField("email", event.target.value)}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "email-error" : undefined}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 text-brand-text placeholder:text-brand-secondary-text/70 focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="field placeholder:text-brand-secondary-text"
             />
             {fieldError("email")}
           </div>
@@ -168,7 +168,7 @@ export function ContactForm() {
               onChange={(event) => updateField("phone", event.target.value)}
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? "phone-error" : undefined}
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 text-brand-text focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="field"
             />
             {fieldError("phone")}
           </div>
@@ -183,7 +183,7 @@ export function ContactForm() {
             onChange={(event) => updateField("service", event.target.value as ContactFields["service"])}
             aria-invalid={Boolean(errors.service)}
             aria-describedby={errors.service ? "service-error" : undefined}
-            className="mt-1.5 min-h-11 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 text-brand-text focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            className="field"
           >
             {siteContent.services.map((service) => <option key={service.slug} value={service.slug}>{service.title}</option>)}
             <option value="other">Something else / not sure</option>
@@ -204,7 +204,7 @@ export function ContactForm() {
             onChange={(event) => updateField("message", event.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : "message-hint"}
-            className="mt-1.5 w-full rounded-lg border border-brand-secondary/40 bg-white px-3 py-2 text-brand-text focus:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            className="field"
           />
           <p id="message-hint" className="mt-1 text-xs text-brand-secondary-text">Do not include account numbers, tax identifiers, documents, or other sensitive information.</p>
           {fieldError("message")}
@@ -240,7 +240,7 @@ export function ContactForm() {
             />
             <span>
               I have read the{" "}
-              <Link href="/privacy-policy" className="font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-primary">
+              <Link href="/privacy-policy" className="font-semibold text-brand-primary underline underline-offset-2">
                 {siteContent.mode === "demo" ? "demo privacy notice" : "privacy policy"}
               </Link>
               . <span aria-hidden="true">*</span>
@@ -258,7 +258,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-brand-primary px-5 py-3 text-sm font-bold text-brand-cta-text transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+          className="btn btn-lg btn-primary w-full sm:w-auto"
         >
           {pending ? "Submitting..." : siteContent.mode === "demo" ? "Submit demo enquiry" : "Send enquiry"}
         </button>

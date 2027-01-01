@@ -17,19 +17,21 @@ export function LegalDraftPage({ title, notice, sections }: LegalDraftPageProps)
         description={notice}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: title }]}
       />
-      <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <article className="section-shell section-y-sm">
+        <div className="max-w-3xl">
         {isDemo && (
-          <div className="rounded-xl border border-brand-secondary/40 bg-brand-cta-text/35 p-5 text-sm font-semibold leading-relaxed text-brand-primary">
+          <div className="demo-note p-5 text-sm font-semibold leading-relaxed">
             DEMO ONLY — this draft is not legal advice, an approved policy, or suitable for production use.
           </div>
         )}
-        <div className="mt-8 space-y-8">
+        <div className="premium-card mt-8 space-y-8 p-6 sm:p-9">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="text-xl font-bold text-brand-text">{section.title}</h2>
-              <p className="mt-3 leading-relaxed text-brand-secondary-text">{section.body}</p>
+              <h2 className="heading-3">{section.title}</h2>
+              <p className="mt-2 leading-7 text-brand-secondary-text">{section.body}</p>
             </section>
           ))}
+        </div>
         </div>
       </article>
     </>

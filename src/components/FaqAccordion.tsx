@@ -8,36 +8,37 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-brand-secondary/40 rounded-2xl border border-brand-secondary/40 bg-white">
+    <div className="premium-card divide-y divide-brand-border overflow-hidden">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={item.question} className="px-6 py-5">
+          <div key={item.question}>
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
               aria-controls={`faq-answer-${idx}`}
               id={`faq-question-${idx}`}
-              className="flex min-h-11 w-full items-center justify-between gap-4 text-left text-base font-semibold text-brand-primary transition-colors hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-brand-text transition-colors hover:text-brand-primary focus-visible:-outline-offset-2 sm:px-6"
             >
               <span>{item.question}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-brand-secondary transition-all duration-200 ${
-                  isOpen ? "rotate-180 text-brand-primary" : ""
-                }`}
+                aria-hidden="true"
+                className={`h-5 w-5 shrink-0 text-brand-primary transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
               />
             </button>
-            {isOpen && (
-              <p
-                id={`faq-answer-${idx}`}
-                role="region"
-                aria-labelledby={`faq-question-${idx}`}
-                className="mt-3 text-sm leading-relaxed text-brand-secondary-text"
-              >
-                {item.answer}
-              </p>
-            )}
+            <div
+              id={`faq-answer-${idx}`}
+              role="region"
+              aria-labelledby={`faq-question-${idx}`}
+              className={`grid transition-[grid-template-rows,opacity,visibility] duration-250 ease-out ${
+                isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-2xl px-5 pb-5 text-sm leading-6 text-brand-secondary-text sm:px-6">{item.answer}</p>
+              </div>
+            </div>
           </div>
         );
       })}
